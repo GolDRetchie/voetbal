@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Voetbal Imposter</title>
+<title>Imposter</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -18,8 +18,16 @@
   <!-- SETUP -->
   <section class="screen active" id="setup">
     <div class="kicker">Party Game · Pass &amp; Play</div>
-    <h1>Voetbal<span class="imp">Imposter</span></h1>
-    <p class="sub">Iedereen kent dezelfde voetballer — behalve de imposter. Geef om de beurt één hint en ontmasker de bedrieger.</p>
+    <h1><span id="titleWord">Voetbal</span><span class="imp">Imposter</span></h1>
+    <p class="sub">Iedereen kent <span id="subWord">dezelfde voetballer</span> — behalve de imposter. Geef om de beurt één hint en ontmasker de bedrieger.</p>
+
+    <div class="field" style="display:block">
+      <div class="lab" style="margin-bottom:12px">Speel met</div>
+      <div class="seg" id="setSeg">
+        <button class="on" data-set="voetbal">Alleen voetballers</button>
+        <button data-set="algemeen">Andere dingen</button>
+      </div>
+    </div>
 
     <div class="field">
       <div class="lab">Spelers <small>geef de telefoon door</small></div>
@@ -47,7 +55,7 @@
       </div>
     </div>
 
-    <div class="field" style="display:block">
+    <div class="field" style="display:block" id="retiredField">
       <div class="lab" style="margin-bottom:12px">Oud-spelers <small>legendes &amp; gestopte spelers</small></div>
       <div class="seg" id="retiredSeg">
         <button class="on" data-retired="yes">Insluiten</button>
@@ -55,7 +63,7 @@
       </div>
     </div>
 
-    <button class="btn btn-go" onclick="startGame()">Start wedstrijd ⚽</button>
+    <button class="btn btn-go" id="startBtn" onclick="startGame()">Start wedstrijd ⚽</button>
   </section>
 
   <!-- PASS / READY -->
@@ -78,7 +86,7 @@
   <section class="screen" id="discuss">
     <div class="kicker">Aftrap</div>
     <h1 style="font-size:clamp(38px,12vw,58px)">De discussie</h1>
-    <p class="sub">Om de beurt geeft iedereen <b>één</b> hint over de voetballer — zonder de naam te zeggen. De imposter bluft mee.</p>
+    <p class="sub">Om de beurt geeft iedereen <b>één</b> hint over <span id="discussWord">de voetballer</span> — zonder de naam te zeggen. De imposter bluft mee.</p>
 
     <div class="order">
       <div class="ttl">Speelvolgorde</div>
@@ -97,7 +105,7 @@
     <div class="kicker">Fluitsignaal</div>
     <h1 style="font-size:clamp(40px,13vw,60px)">Onthulling</h1>
     <div class="answer">
-      <small>De voetballer was</small>
+      <small id="answerLabel">De voetballer was</small>
       <div class="p" id="answerPlayer">—</div>
     </div>
     <div class="reveal-list" id="revealList"></div>
@@ -108,8 +116,15 @@
 </div>
 
 <script src="data.js"></script>
+<script src="data-algemeen.js"></script>
 <script>
-  let cfg = {players:5, imps:1, mode:'blind', retired:true};
+  let cfg = {players:5, imps:1, mode:'blind', retired:true, set:'voetbal'};
+
+  // teksten per woordenset: voetballers (data.js) of andere dingen (data-algemeen.js)
+  const TXT = {
+    voetbal:  {titel:'Voetbal', zelfde:'dezelfde voetballer', de:'de voetballer', kort:'de speler', jouw:'Jouw voetballer', was:'De voetballer was', start:'Start wedstrijd ⚽'},
+    algemeen: {titel:'Woord',   zelfde:'hetzelfde woord',     de:'het woord',     kort:'het woord', jouw:'Jouw woord',      was:'Het woord was',     start:'Start ronde 🕵️'}
+  };
   let state = {roles:[], idx:0, player:'', order:[], jersey:[]};
   let timer = {id:null, left:90, running:false};
 
@@ -142,8 +157,29 @@
     b.classList.add('on'); cfg.retired = b.dataset.retired==='yes';
   });
 
+  document.getElementById('setSeg').addEventListener('click',e=>{
+    const b = e.target.closest('button'); if(!b) return;
+    document.querySelectorAll('#setSeg button').forEach(x=>x.classList.remove('on'));
+    b.classList.add('on'); cfg.set = b.dataset.set;
+    applySet();
+  });
+  function applySet(){
+    const t = TXT[cfg.set];
+    document.getElementById('titleWord').textContent = t.titel;
+    document.getElementById('subWord').textContent = t.zelfde;
+    document.getElementById('discussWord').textContent = t.de;
+    document.getElementById('answerLabel').textContent = t.was;
+    document.getElementById('startBtn').textContent = t.start;
+    document.getElementById('retiredField').style.display = cfg.set==='voetbal' ? 'block' : 'none';
+  }
+
+  // voetballers: tot 3 hints (hintsFor uit data.js) · andere dingen: 1 willekeurige van de 3
+  function currentPool(){ return cfg.set==='voetbal' ? getPool(cfg.retired) : Object.keys(WORDS); }
+  function currentHints(){ return cfg.set==='voetbal' ? hintsFor(state.player) : shuffle(WORDS[state.player]).slice(0,1); }
+
   function startGame(){
-    state.player = getPool(cfg.retired)[(Math.random()*getPool(cfg.retired).length)|0];
+    const pool = currentPool();
+    state.player = pool[(Math.random()*pool.length)|0];
     const idxs = shuffle([...Array(cfg.players).keys()]);
     const impSet = new Set(idxs.slice(0,cfg.imps));
     state.roles = [...Array(cfg.players).keys()].map(i=>impSet.has(i)?'imposter':'crew');
@@ -160,22 +196,23 @@
 
   function showCard(){
     const role = state.roles[state.idx];
+    const t = TXT[cfg.set];
     const card = document.getElementById('card');
     card.classList.toggle('imposter', role==='imposter');
     let inner = `<div class="jersey">${state.jersey[state.idx]}</div>`;
     if(role==='imposter'){
       if(cfg.mode==='hint'){
-        const chips = hintsFor(state.player).map(h=>`<span class="hchip">${h}</span>`).join('');
+        const chips = currentHints().map(h=>`<span class="hchip">${h}</span>`).join('');
         inner += `<div class="big">IMPOSTER</div>
-                  <div class="tip">Je weet de speler niet, maar dit weet je wél:</div>
+                  <div class="tip">Je weet ${t.kort} niet, maar dit weet je wél:</div>
                   <div class="hints">${chips}</div>
                   <div class="tip" style="margin-top:14px">Bluf mee 😏</div>`;
       } else {
         inner += `<div class="big">IMPOSTER</div>
-                  <div class="tip">Je weet de speler NIET. Bluf mee en kijk goed naar de hints van anderen.</div>`;
+                  <div class="tip">Je weet ${t.kort} NIET. Bluf mee en kijk goed naar de hints van anderen.</div>`;
       }
     } else {
-      inner += `<div class="role-tag">Jouw voetballer</div>
+      inner += `<div class="role-tag">${t.jouw}</div>
                 <div class="player">${state.player}</div>
                 <div class="cat">Geef straks subtiele hints — verraad jezelf niet.</div>`;
     }
