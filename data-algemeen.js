@@ -1,277 +1,277 @@
 /* =====================================================================
    Algemene woorden voor het Imposter-spel ("andere dingen").
    Wordt ingeladen NA data.js, alleen op imposter.html.
-   Per woord 3 hints; de imposter krijgt er 1 willekeurige van.
+   Per woord een paar korte, vage hints; de imposter krijgt er 1 willekeurige van.
    Bewust breed: veel kleine categorieën met elk een paar woorden.
    ===================================================================== */
 
 const WORDS = {
 
   // ---- Fastfood ----
-  "Pizza":["Italiaans","uit de oven","in punten gesneden"],
-  "Hamburger":["broodje","fastfood","met augurk"],
-  "Kapsalon":["uit Rotterdam","friet","in een bakje"],
+  "Pizza":["Italiaans","oven","driehoek"],
+  "Hamburger":["broodje","fastfood","vlees"],
+  "Kapsalon":["Turks","friet","bakje"],
 
   // ---- Hollandse kost ----
-  "Stroopwafel":["op je kopje thee","van de markt","kleverig"],
-  "Hagelslag":["op brood","chocolade","typisch Nederlands"],
-  "Stamppot":["winters","met rookworst","kuiltje jus"],
+  "Stroopwafel":["koekje","zoet","rond"],
+  "Hagelslag":["brood","zoet","ontbijt"],
+  "Stamppot":["winter","aardappel","warm"],
 
   // ---- Wereldkeuken ----
-  "Sushi":["Japans","rauwe vis","met stokjes"],
+  "Sushi":["Japans","stokjes"],
   "Tajine":["Marokkaans","stoofgerecht","puntdeksel"],
-  "Baklava":["mierzoet","laagjes deeg","met noten"],
+  "Baklava":["zoet","pistache","veel calorieen"],
 
   // ---- Drinken ----
-  "Koffie":["cafeïne","'s ochtends","bonen"],
-  "Cola":["frisdrank","bubbels","in een blikje"],
-  "Thee":["heet water","zakje","met honing"],
+  "Koffie":["warm","ochtend","bitter"],
+  "Cola":["koud","bubbels","zoet"],
+  "Thee":["warm","kopje","kruiden"],
 
   // ---- Groente & fruit ----
-  "Banaan":["krom","schil","apen"],
-  "Watermeloen":["groen van buiten","rood van binnen","zomer"],
-  "Ui":["tranen","laagjes","snijden"],
+  "Banaan":["geel","fruit","schil"],
+  "Watermeloen":["zomer","groot","pitten"],
+  "Ui":["groente","laagjes","scherp"],
 
   // ---- Films ----
-  "Titanic":["schip","ijsberg","liefdesverhaal"],
-  "Home Alone":["kerst","inbrekers","valstrikken"],
-  "The Lion King":["Afrika","Disney","troonopvolger"],
+  "Titanic":["schip","liefde","ramp"],
+  "Home Alone":["kerst","komedie","kind"],
+  "The Lion King":["dieren","Disney","Afrika"],
 
   // ---- Filmsterren ----
-  "Jackie Chan":["vechtsport","uit Hongkong","doet eigen stunts"],
-  "Tom Cruise":["Mission: Impossible","Top Gun","rent in elke film"],
-  "Will Smith":["Men in Black","begon als rapper","The Fresh Prince"],
+  "Jackie Chan":["acteur","vechtsport","Azië"],
+  "Tom Cruise":["acteur","actie","Amerikaans"],
+  "Will Smith":["acteur","Amerikaans","rapper"],
 
   // ---- Tekenfilmfiguren ----
-  "SpongeBob":["geel","woont in een ananas","onder water"],
-  "Mickey Mouse":["grote ronde oren","Disney","rode broek"],
-  "Shrek":["groen","moeras","pratende ezel"],
+  "SpongeBob":["geel","tekenfilm","zee"],
+  "Mickey Mouse":["tekenfilm","oren","Disney"],
+  "Shrek":["groen","sprookje","animatie"],
 
   // ---- Superhelden ----
-  "Spider-Man":["webben","New York","gebeten door een spin"],
-  "Batman":["vleermuis","rijk","geen superkrachten"],
-  "Superman":["cape","vliegt","kryptoniet"],
+  "Spider-Man":["superheld","rood","stad"],
+  "Batman":["superheld","zwart","nacht"],
+  "Superman":["superheld","cape","vliegen"],
 
   // ---- Muziek ----
-  "Michael Jackson":["King of Pop","moonwalk","één witte handschoen"],
-  "Shakira":["Colombiaans","heupen","Waka Waka"],
-  "André Hazes":["volkszanger","Amsterdam","Bloed, zweet en tranen"],
+  "Michael Jackson":["zanger","dansen","Amerikaans"],
+  "Shakira":["zangeres","dansen","Latijns-Amerika"],
+  "André Hazes":["zanger","Nederlands","Amsterdam"],
 
   // ---- Uit de geschiedenis ----
-  "Albert Einstein":["genie","wild haar","relativiteit"],
-  "Napoleon":["Franse keizer","Waterloo","hand in zijn jas"],
-  "Cleopatra":["koningin","het oude Egypte","farao"],
+  "Albert Einstein":["wetenschapper","slim","Duits"],
+  "Napoleon":["Frans","leger","keizer"],
+  "Cleopatra":["koningin","Egypte","oudheid"],
 
   // ---- Sporters (geen voetbal) ----
-  "Max Verstappen":["Formule 1","Nederlands","wereldkampioen"],
-  "Usain Bolt":["sprinter","Jamaicaans","bliksemgebaar"],
-  "Muhammad Ali":["bokser","zwaargewicht","zweven als een vlinder"],
+  "Max Verstappen":["sporter","Nederlands","snelheid"],
+  "Usain Bolt":["sporter","snelheid","Jamaica"],
+  "Muhammad Ali":["sporter","Amerikaans","vechten"],
 
   // ---- Sporten ----
-  "Tennis":["racket","net","Wimbledon"],
-  "Schaatsen":["ijs","Elfstedentocht","klapschaats"],
-  "Boksen":["handschoenen","ring","rondes"],
+  "Tennis":["sport","bal","net"],
+  "Schaatsen":["sport","winter","ijs"],
+  "Boksen":["sport","vechten","handschoenen"],
 
   // ---- Spelletjes ----
-  "Monopoly":["straten kopen","gevangenis","ruzie in de familie"],
-  "Schaken":["koning","zwart en wit","mat"],
-  "Uno":["kaarten","kleuren","laatste kaart roepen"],
+  "Monopoly":["bordspel","geld","dobbelstenen"],
+  "Schaken":["bordspel","denken","twee spelers"],
+  "Uno":["spel","kaarten","kleuren"],
 
   // ---- Videogames ----
-  "Minecraft":["blokken","bouwen","creeper"],
-  "Fortnite":["honderd spelers","dansjes","laatste die overblijft"],
-  "Super Mario":["loodgieter","rode pet","snor"],
+  "Minecraft":["game","bouwen","blokken"],
+  "Fortnite":["game","schieten","online"],
+  "Super Mario":["game","springen","Japans"],
 
   // ---- Speelgoed ----
-  "LEGO":["blokjes","Deens","pijn onder je voet"],
-  "Rubiks kubus":["zes kleuren","draaien","hersenkraker"],
-  "Jojo":["touwtje","op en neer","rage"],
+  "LEGO":["speelgoed","bouwen","plastic"],
+  "Rubiks kubus":["kleuren","draaien","puzzel"],
+  "Jojo":["speelgoed","touw","rond"],
 
   // ---- Apps ----
-  "WhatsApp":["blauwe vinkjes","groepsapp","groen"],
-  "TikTok":["korte filmpjes","dansjes","eindeloos scrollen"],
-  "Google Maps":["route","blauw bolletje","navigatie"],
+  "WhatsApp":["app","berichten","groen"],
+  "TikTok":["app","filmpjes","jongeren"],
+  "Google Maps":["app","kaart","onderweg"],
 
   // ---- Winkels & ketens ----
-  "IKEA":["Zweeds","zelf in elkaar zetten","blauw-geel"],
-  "Albert Heijn":["supermarkt","bonuskaart","blauw"],
-  "McDonald's":["gele M","drive-through","Happy Meal"],
+  "IKEA":["winkel","meubels","Zweeds"],
+  "Albert Heijn":["winkel","boodschappen","blauw"],
+  "McDonald's":["fastfood","Amerikaans","geel"],
 
   // ---- Elektronica ----
-  "Smartphone":["in je broekzak","scherm","opladen"],
-  "Laptop":["toetsenbord","opklapbaar","op schoot"],
-  "Koptelefoon":["muziek","over je oren","ruisonderdrukking"],
+  "Smartphone":["scherm","bellen","broekzak"],
+  "Laptop":["scherm","toetsenbord","werk"],
+  "Koptelefoon":["muziek","oren","geluid"],
 
   // ---- Keuken ----
-  "Magnetron":["opwarmen","piept","draaiplateau"],
-  "Waterkoker":["kookt","klikt af","kalk"],
-  "Airfryer":["hete lucht","zonder olie","mandje"],
+  "Magnetron":["keuken","opwarmen","apparaat"],
+  "Waterkoker":["keuken","water","heet"],
+  "Airfryer":["keuken","apparaat","knapperig"],
 
   // ---- Badkamer ----
-  "Wc-rol":["velletjes","kartonnen kokertje","op het kleinste kamertje"],
-  "Tandenborstel":["twee keer per dag","haartjes","met pasta"],
-  "Douche":["straal","zingen","warm water"],
+  "Wc-rol":["wit","papier","rond"],
+  "Tandenborstel":["badkamer","ochtend","mond"],
+  "Douche":["badkamer","water","nat"],
 
   // ---- Woonkamer ----
-  "Afstandsbediening":["knopjes","batterijen","altijd kwijt"],
-  "Bank":["kussens","tv kijken","hoek"],
-  "Gordijn":["raam","open of dicht","stof"],
+  "Afstandsbediening":["knopjes","televisie","batterijen"],
+  "Bank":["woonkamer","zitten","zacht"],
+  "Gordijn":["raam","stof","donker"],
 
   // ---- Schoonmaak ----
-  "Stofzuiger":["lawaai","slang","snoer"],
-  "Bezem":["vegen","steel","heks"],
-  "Wasmachine":["trommel","centrifugeren","sokken raken kwijt"],
+  "Stofzuiger":["schoonmaken","lawaai","apparaat"],
+  "Bezem":["schoonmaken","steel","vloer"],
+  "Wasmachine":["kleren","water","apparaat"],
 
   // ---- Kleding ----
-  "Spijkerbroek":["denim","blauw","knopen of rits"],
-  "Sokken":["per paar","gaten","in je schoenen"],
-  "Stropdas":["knoop","om je nek","net pak"],
+  "Spijkerbroek":["kleding","blauw","benen"],
+  "Sokken":["kleding","voeten","paar"],
+  "Stropdas":["kleding","nek","netjes"],
 
   // ---- Accessoires ----
-  "Zonnebril":["donkere glazen","zomer","op je neus"],
-  "Horloge":["pols","wijzers","bandje"],
-  "Paraplu":["regen","uitklapbaar","waait om"],
+  "Zonnebril":["zomer","ogen","glas"],
+  "Horloge":["pols","tijd","sieraad"],
+  "Paraplu":["regen","droog","steel"],
 
   // ---- Vervoer ----
-  "Fiets":["trappers","bel","ketting"],
-  "Trein":["rails","perron","vertraging"],
-  "Vliegtuig":["vleugels","boarding","turbulentie"],
+  "Fiets":["wielen","buiten","trappen"],
+  "Trein":["vervoer","station","lang"],
+  "Vliegtuig":["vervoer","lucht","vakantie"],
 
   // ---- Onderweg ----
-  "Stoplicht":["rood, oranje, groen","wachten","kruispunt"],
-  "Rotonde":["rondjes","voorrang","verkeer"],
-  "Tankstation":["benzine","pomp","langs de snelweg"],
+  "Stoplicht":["verkeer","kleuren","wachten"],
+  "Rotonde":["verkeer","rond","weg"],
+  "Tankstation":["auto","weg","winkeltje"],
 
   // ---- Beroepen ----
-  "Tandarts":["boor","mond open","halfjaarlijkse controle"],
-  "Brandweerman":["slang","sirene","helm"],
-  "Kapper":["schaar","spiegel","praatje maken"],
-  "Piloot":["cockpit","uniform","opstijgen"],
-  "Bakker":["vroeg op","oven","deeg"],
-  "Scheidsrechter":["fluitje","kaarten","altijd de schuld"],
+  "Tandarts":["beroep","mond","eng"],
+  "Brandweerman":["beroep","rood","water"],
+  "Kapper":["beroep","haar","schaar"],
+  "Piloot":["beroep","lucht","uniform"],
+  "Bakker":["beroep","vroeg","brood"],
+  "Scheidsrechter":["sport","fluitje","regels"],
 
   // ---- School ----
-  "Rekenmachine":["cijfers","knopjes","wiskunde"],
-  "Schoolbord":["krijt","juf of meester","uitvegen"],
-  "Rugzak":["schouders","rits","boeken"],
+  "Rekenmachine":["school","cijfers","knopjes"],
+  "Schoolbord":["school","schrijven","muur"],
+  "Rugzak":["tas","school","schouders"],
 
   // ---- Kantoor ----
-  "Paperclip":["metaal","gebogen","papieren bij elkaar"],
-  "Printer":["inkt","papier loopt vast","kantoor"],
-  "Nietmachine":["klik","bureau","navullen"],
+  "Paperclip":["kantoor","klein","metaal"],
+  "Printer":["kantoor","papier","inkt"],
+  "Nietmachine":["kantoor","papier","klik"],
 
   // ---- Gereedschap ----
-  "Hamer":["spijker","slaan","steel"],
-  "Schroevendraaier":["kruiskop","draaien","gereedschapskist"],
-  "Ladder":["sporten","omhoog","ongeluk als je eronderdoor loopt"],
+  "Hamer":["gereedschap","slaan","klussen"],
+  "Schroevendraaier":["gereedschap","draaien","klussen"],
+  "Ladder":["klussen","hoog","klimmen"],
 
   // ---- Muziekinstrumenten ----
-  "Gitaar":["zes snaren","kampvuur","akkoorden"],
-  "Piano":["toetsen","zwart en wit","pedalen"],
-  "Drumstel":["stokken","bekkens","lawaai"],
+  "Gitaar":["muziek","snaren","hout"],
+  "Piano":["muziek","toetsen","groot"],
+  "Drumstel":["muziek","lawaai","ritme"],
 
   // ---- Huisdieren ----
-  "Hond":["blaft","uitlaten","kwispelt"],
-  "Kat":["spint","negen levens","snorharen"],
-  "Goudvis":["kom","oranje","huisdier"],
+  "Hond":["huisdier","vier poten","trouw"],
+  "Kat":["huisdier","vier poten","eigenwijs"],
+  "Goudvis":["huisdier","water","klein"],
 
   // ---- Wilde dieren ----
-  "Giraffe":["lange nek","vlekken","savanne"],
-  "Pinguïn":["zuidpool","kan niet vliegen","waggelt"],
-  "Kameel":["bulten","woestijn","spuugt"],
+  "Giraffe":["dier","Afrika","lang"],
+  "Pinguïn":["vogel","kou","zwart-wit"],
+  "Kameel":["dier","woestijn","zand"],
 
   // ---- Kleine beestjes ----
-  "Mug":["zoemt","jeuk","zomernacht"],
-  "Spin":["web","acht poten","in de hoek van de kamer"],
-  "Slak":["huisje","traag","slijm"],
+  "Mug":["insect","zomer","irritant"],
+  "Spin":["beestje","poten","eng"],
+  "Slak":["beestje","traag","tuin"],
 
   // ---- Landen ----
-  "Japan":["rijzende zon","Tokio","kersenbloesem"],
-  "Egypte":["de Nijl","farao's","woestijn"],
-  "Brazilië":["carnaval","Amazone","samba"],
+  "Japan":["land","Azië","eiland"],
+  "Egypte":["land","Afrika","woestijn"],
+  "Brazilië":["land","Zuid-Amerika","groot"],
 
   // ---- Steden ----
-  "Parijs":["stad van de liefde","Frankrijk","de Seine"],
-  "New York":["wolkenkrabbers","gele taxi's","Vrijheidsbeeld"],
-  "Istanbul":["twee continenten","Bosporus","Turkije"],
+  "Parijs":["stad","Europa","toeristen"],
+  "New York":["stad","Amerika","druk"],
+  "Istanbul":["stad","Turkije","groot"],
 
   // ---- Bezienswaardigheden ----
-  "Eiffeltoren":["ijzer","driehonderd meter","lift naar boven"],
-  "Piramides":["farao's","driehoek","duizenden jaren oud"],
-  "Chinese Muur":["duizenden kilometers","stenen","eeuwenoud"],
+  "Eiffeltoren":["bouwwerk","hoog","Frankrijk"],
+  "Piramides":["bouwwerk","oud","woestijn"],
+  "Chinese Muur":["bouwwerk","lang","Azië"],
 
   // ---- Nederland ----
-  "Efteling":["sprookjesbos","Kaatsheuvel","achtbanen"],
-  "Schiphol":["vliegtuigen","koffers","bij Amsterdam"],
-  "Windmolen":["wieken","wind","polder"],
+  "Efteling":["Nederland","dagje uit","kinderen"],
+  "Schiphol":["Nederland","reizen","druk"],
+  "Windmolen":["Nederland","wind","draaien"],
 
   // ---- Natuur ----
-  "Vulkaan":["lava","uitbarsting","berg"],
-  "Waterval":["naar beneden","rivier","nevel"],
-  "Woestijn":["zand","heet","oase"],
+  "Vulkaan":["natuur","heet","berg"],
+  "Waterval":["natuur","water","hoog"],
+  "Woestijn":["natuur","heet","droog"],
 
   // ---- Weer ----
-  "Regenboog":["zeven kleuren","na de regen","pot met goud"],
-  "Onweer":["bliksem","donder","tellen"],
-  "Sneeuwpop":["wortel","winter","smelt"],
+  "Regenboog":["lucht","kleuren","regen"],
+  "Onweer":["lucht","lawaai","storm"],
+  "Sneeuwpop":["winter","wit","buiten"],
 
   // ---- Ruimte ----
-  "Maan":["nacht","eb en vloed","astronauten"],
-  "Raket":["lancering","aftellen","ruimte"],
-  "Zon":["heet","ster","zonnebrand"],
+  "Maan":["nacht","lucht","rond"],
+  "Raket":["ruimte","snel","vuur"],
+  "Zon":["lucht","warm","geel"],
 
   // ---- Lichaam ----
-  "Neus":["ruiken","midden in je gezicht","verkouden"],
-  "Tand":["wit","poetsen","wisselen"],
-  "Baard":["kin","scheren","haar"],
+  "Neus":["gezicht","ruiken","lichaam"],
+  "Tand":["mond","wit","hard"],
+  "Baard":["gezicht","haar","mannen"],
 
   // ---- Feestdagen ----
-  "Sinterklaas":["5 december","stoomboot","cadeautjes"],
-  "Koningsdag":["oranje","vrijmarkt","27 april"],
-  "Suikerfeest":["einde van de ramadan","zoetigheid","nieuwe kleren"],
+  "Sinterklaas":["feest","december","kinderen"],
+  "Koningsdag":["feest","oranje","april"],
+  "Suikerfeest":["feest","familie","zoet"],
 
   // ---- Uitjes ----
-  "Bioscoop":["groot scherm","popcorn","donker"],
-  "Dierentuin":["kooien","dagje uit","verzorgers"],
-  "Kermis":["botsauto's","suikerspin","reuzenrad"],
+  "Bioscoop":["uitje","film","donker"],
+  "Dierentuin":["uitje","dieren","kinderen"],
+  "Kermis":["uitje","lawaai","lichtjes"],
 
   // ---- Vakantie ----
-  "Camping":["tent","haringen","afwassen in een teiltje"],
-  "Koffer":["wieltjes","inpakken","bagageband"],
-  "Strand":["zand","zee","handdoek"],
+  "Camping":["vakantie","buiten","slapen"],
+  "Koffer":["vakantie","inpakken","zwaar"],
+  "Strand":["vakantie","zand","zon"],
 
   // ---- Winkelen ----
-  "Pinpas":["piep","code","contactloos"],
-  "Kassabon":["papiertje","ruilen","lang"],
-  "Winkelwagen":["muntje","wieltjes","supermarkt"],
+  "Pinpas":["betalen","plastic","portemonnee"],
+  "Kassabon":["winkel","papier","betalen"],
+  "Winkelwagen":["winkel","wielen","duwen"],
 
   // ---- Verhalen ----
-  "Roodkapje":["wolf","grootmoeder","mandje"],
-  "Pinokkio":["houten pop","lange neus","liegen"],
-  "Harry Potter":["tovenaar","bril","litteken"],
+  "Roodkapje":["sprookje","bos","meisje"],
+  "Pinokkio":["sprookje","hout","jongen"],
+  "Harry Potter":["boek","magie","jongen"],
 
   // ---- Plekken in de buurt ----
-  "Ziekenhuis":["dokters","bezoekuur","witte jassen"],
-  "Bibliotheek":["boeken lenen","stilte","pasje"],
-  "Sportschool":["gewichten","abonnement","zweten"],
+  "Ziekenhuis":["gebouw","zorg","wit"],
+  "Bibliotheek":["gebouw","stil","lezen"],
+  "Sportschool":["gebouw","zweten","abonnement"],
 
   // ---- Tuin ----
-  "Trampoline":["springen","net eromheen","veren"],
-  "Barbecue":["kolen","rook","zomeravond"],
-  "Grasmaaier":["lawaai","zaterdagochtend","gazon"],
+  "Trampoline":["tuin","springen","kinderen"],
+  "Barbecue":["tuin","zomer","vlees"],
+  "Grasmaaier":["tuin","lawaai","groen"],
 
   // ---- Baby & kind ----
-  "Luier":["baby","verschonen","stinkt"],
-  "Knuffel":["zacht","mee naar bed","pluche"],
-  "Schommel":["heen en weer","speeltuin","duwen"],
+  "Luier":["baby","wit","vies"],
+  "Knuffel":["zacht","kind","bed"],
+  "Schommel":["speeltuin","kind","buiten"],
 
   // ---- Post & berichten ----
-  "Brievenbus":["klep","post","oranje"],
-  "Pakketje":["bezorger","karton","track-and-trace"],
-  "Emoji":["gezichtje","in een berichtje","duimpje"],
+  "Brievenbus":["post","straat","klep"],
+  "Pakketje":["post","doos","deur"],
+  "Emoji":["telefoon","geel","gezichtje"],
 
   // ---- Hobby's ----
-  "Vissen":["hengel","geduld","dobber"],
-  "Breien":["wol","twee naalden","oma"],
-  "Puzzel":["stukjes","randje eerst","duizend"]
+  "Vissen":["hobby","water","geduld"],
+  "Breien":["hobby","wol","oma"],
+  "Puzzel":["hobby","stukjes","tafel"]
 };
