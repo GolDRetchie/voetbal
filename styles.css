@@ -248,3 +248,52 @@ h1 .imp{color:var(--lime);display:block;text-shadow:0 0 32px rgba(196,255,52,.35
   border-radius:14px;padding:14px;font-family:'Sora';font-size:15px;outline:none;margin-bottom:14px}
 .modal .box input:focus{border-color:var(--ring)}
 .win-name{font-family:'Anton';font-size:54px;line-height:1}
+
+/* =================== HOMEPAGE: secties =================== */
+.sec{display:flex;align-items:center;gap:10px;font-size:12px;letter-spacing:.22em;text-transform:uppercase;
+  font-weight:800;color:var(--muted);margin:26px 0 12px}
+.sec::after{content:"";flex:1;height:1px;background:var(--line)}
+
+/* =================== NOIR-THEMA (imposter & maffia) ===================
+   Zet class="noir" op <body>. Zelfde opmaak, andere kleuren.
+   .pitch binnen een noir-pagina zet het voetbalgroen terug (voetbalkaarten op de homepage). */
+body.noir{
+  --pitch-0:#070506;--pitch-1:#110b0d;--pitch-2:#1f1316;
+  --line:rgba(255,225,215,.13);--lime:#e8283c;--lime-deep:#c41d30;
+  --cream:#f4ede2;--muted:#a8979a;--ring:rgba(232,40,60,.55);
+  background:
+    repeating-linear-gradient(168deg, rgba(0,0,0,.34) 0 13px, transparent 13px 30px),
+    radial-gradient(130% 95% at 50% -8%, #47161c 0%, var(--pitch-1) 48%, var(--pitch-0) 100%);
+  background-attachment:fixed;
+}
+.noir .pitch{
+  --pitch-1:#062117;--pitch-2:#0a3322;--line:rgba(190,255,190,.14);--lime:#c4ff34;
+  --cream:#f3f7ee;--muted:#8fb39c;--ring:rgba(196,255,52,.55);
+}
+.noir h1 .imp{text-shadow:0 0 32px rgba(232,40,60,.45)}
+.noir .btn-go{color:#fff;box-shadow:0 12px 30px -8px rgba(232,40,60,.5)}
+.noir .seg button.on{color:#fff}
+.noir .backbar button{background:rgba(17,11,13,.7)}
+.noir .game-card .pill{background:rgba(232,40,60,.14)}
+.noir .pitch .game-card .pill{background:rgba(196,255,52,.12)}
+.noir .order li{background:rgba(244,237,226,.08)}
+.noir .answer{background:rgba(244,237,226,.06)}
+.noir .badge.crew{background:rgba(244,237,226,.1);color:var(--cream)}
+
+/* kaart van een gewone speler: dossier */
+.noir .card:not(.imposter){background:#eee4cf;border-color:#cdbf9f;
+  background-image:repeating-linear-gradient(180deg, transparent 0 27px, rgba(40,30,20,.08) 27px 28px)}
+.noir .card:not(.imposter) .role-tag{font-family:'Special Elite',monospace;letter-spacing:.14em;color:#6d6252;font-weight:400}
+.noir .card:not(.imposter) .player{color:#1b1620}
+.noir .card:not(.imposter) .cat{font-family:'Special Elite',monospace;color:#6d6252}
+.noir .card .jersey{color:rgba(0,0,0,.05)}
+.card .stamp{position:absolute;top:18px;right:16px;transform:rotate(11deg);font-family:'Anton';font-size:15px;
+  letter-spacing:.16em;color:#b3202c;border:2px solid #b3202c;border-radius:6px;padding:3px 9px;opacity:.8}
+
+/* kaart van de imposter: volrood, want rood is hier al de accentkleur */
+.noir .card.imposter{background:linear-gradient(160deg,#d21f33,#7c0c19);border-color:#ff6b78;
+  box-shadow:0 0 50px -12px rgba(232,40,60,.7)}
+.noir .card.imposter .big{color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.25)}
+.noir .card.imposter .tip{color:#ffe1e4}
+.noir .card.imposter .hchip{background:rgba(0,0,0,.28);border-color:rgba(255,255,255,.35);color:#fff}
+.noir .card.imposter .jersey{color:rgba(0,0,0,.14)}

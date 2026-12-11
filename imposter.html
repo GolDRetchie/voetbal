@@ -6,7 +6,7 @@
 <title>Imposter</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Sora:wght@400;500;600;700;800&family=Special+Elite&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -84,7 +84,7 @@
 
   <!-- DISCUSS -->
   <section class="screen" id="discuss">
-    <div class="kicker">Aftrap</div>
+    <div class="kicker" id="discussKicker">Aftrap</div>
     <h1 style="font-size:clamp(38px,12vw,58px)">De discussie</h1>
     <p class="sub">Om de beurt geeft iedereen <b>één</b> hint over <span id="discussWord">de voetballer</span> — zonder de naam te zeggen. De imposter bluft mee.</p>
 
@@ -102,8 +102,8 @@
 
   <!-- REVEAL -->
   <section class="screen" id="reveal">
-    <div class="kicker">Fluitsignaal</div>
-    <h1 style="font-size:clamp(40px,13vw,60px)">Onthulling</h1>
+    <div class="kicker" id="revealKicker">Fluitsignaal</div>
+    <h1 style="font-size:clamp(40px,13vw,60px)" id="revealTitle">Onthulling</h1>
     <div class="answer">
       <small id="answerLabel">De voetballer was</small>
       <div class="p" id="answerPlayer">—</div>
@@ -122,8 +122,10 @@
 
   // teksten per woordenset: voetballers (data.js) of andere dingen (data-algemeen.js)
   const TXT = {
-    voetbal:  {titel:'Voetbal', zelfde:'dezelfde voetballer', de:'de voetballer', kort:'de speler', jouw:'Jouw voetballer', was:'De voetballer was', start:'Start wedstrijd ⚽'},
-    algemeen: {titel:'Woord',   zelfde:'hetzelfde woord',     de:'het woord',     kort:'het woord', jouw:'Jouw woord',      was:'Het woord was',     start:'Start ronde 🕵️'}
+    voetbal:  {titel:'Voetbal', zelfde:'dezelfde voetballer', de:'de voetballer', kort:'de speler', jouw:'Jouw voetballer', was:'De voetballer was', start:'Start wedstrijd ⚽',
+               discuss:'Aftrap',  reveal:'Fluitsignaal',  onthuld:'Onthulling',  team:'Team'},
+    algemeen: {titel:'Woord',   zelfde:'hetzelfde woord',     de:'het woord',     kort:'het woord', jouw:'Jouw woord',      was:'Het woord was',     start:'Start ronde 🕵️',
+               discuss:'Verhoor', reveal:'Zaak gesloten', onthuld:'Ontmaskerd', team:'Onschuldig'}
   };
   let state = {roles:[], idx:0, player:'', order:[], jersey:[]};
   let timer = {id:null, left:90, running:false};
@@ -170,7 +172,12 @@
     document.getElementById('discussWord').textContent = t.de;
     document.getElementById('answerLabel').textContent = t.was;
     document.getElementById('startBtn').textContent = t.start;
+    document.getElementById('discussKicker').textContent = t.discuss;
+    document.getElementById('revealKicker').textContent = t.reveal;
+    document.getElementById('revealTitle').textContent = t.onthuld;
     document.getElementById('retiredField').style.display = cfg.set==='voetbal' ? 'block' : 'none';
+    document.title = t.titel + ' Imposter';
+    document.body.classList.toggle('noir', cfg.set!=='voetbal');   // voetbal = groen veld, andere dingen = noir
   }
 
   // voetballers: tot 3 hints (hintsFor uit data.js) · andere dingen: 1 willekeurige van de 3
@@ -199,7 +206,8 @@
     const t = TXT[cfg.set];
     const card = document.getElementById('card');
     card.classList.toggle('imposter', role==='imposter');
-    let inner = `<div class="jersey">${state.jersey[state.idx]}</div>`;
+    const noir = cfg.set!=='voetbal';
+    let inner = `<div class="jersey">${noir ? '?' : state.jersey[state.idx]}</div>`;
     if(role==='imposter'){
       if(cfg.mode==='hint'){
         const chips = currentHints().map(h=>`<span class="hchip">${h}</span>`).join('');
@@ -212,6 +220,7 @@
                   <div class="tip">Je weet ${t.kort} NIET. Bluf mee en kijk goed naar de hints van anderen.</div>`;
       }
     } else {
+      if(noir) inner += `<span class="stamp">GEHEIM</span>`;
       inner += `<div class="role-tag">${t.jouw}</div>
                 <div class="player">${state.player}</div>
                 <div class="cat">Geef straks subtiele hints — verraad jezelf niet.</div>`;
@@ -259,7 +268,7 @@
       return `<div class="row ${imp?'imp':''}">
         <span class="num">${i+1}</span>
         <span class="who">Speler ${i+1}</span>
-        <span class="badge ${imp?'imp':'crew'}">${imp?'Imposter':'Team'}</span>
+        <span class="badge ${imp?'imp':'crew'}">${imp?'Imposter':TXT[cfg.set].team}</span>
       </div>`;
     }).join('');
   }
@@ -286,6 +295,12 @@
     else { window.location.href = 'index.html'; }                // setup -> homepage
   });
 
+  // homepage linkt met ?set=algemeen naar de woordversie
+  if(new URLSearchParams(location.search).get('set')==='algemeen'){
+    cfg.set = 'algemeen';
+    document.querySelectorAll('#setSeg button').forEach(x=>x.classList.toggle('on', x.dataset.set==='algemeen'));
+  }
+  applySet();
   updMax();
 </script>
 </body>
